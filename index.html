@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Temperaturas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🌡️ Conversor de Temperaturas</h1>
+
+  <form id="formConversor" onsubmit="event.preventDefault(); converter();">
+    <table>
+      <tr>
+        <td><label for="valor">Valor:</label></td>
+        <td><input type="number" id="valor" placeholder="Introduza valor" required></td>
+      </tr>
+      <tr>
+        <td><label for="de">Converter de:</label></td>
+        <td>
+          <select id="de" onchange="mostrarPrompt()">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><label for="para">Converter para:</label></td>
+        <td>
+          <select id="para" oninput="validarSelecao()">
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="C">Celsius (°C)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <button type="submit" onclick="converter()">Converter</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <div id="resultado"></div>
+
+  <footer>
+    Fonte técnica das fórmulas:  
+    <a href="https://www.nist.gov/pml/weights-and-measures/temperature-conversion" target="_blank">
+      NIST - National Institute of Standards and Technology
+    </a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
